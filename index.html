@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIS PROGRAM | Professional Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rudaw:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">MIS <span>PROGRAM</span></div>
+
+            <div class="tool-panel">
+                <h3 id="h_ai">ئامیرێن زیرەک (AI)</h3>
+                <button onclick="applyAutoFix()" class="btn-magic">
+                    ✨ <span id="btn_auto">چاککرنا ئۆتۆماتیکی</span>
+                </button>
+                <button onclick="make4K()" class="btn-ultra">
+                    💎 <span id="btn_4k">بکە 4K (Ultra HD)</span>
+                </button>
+            </div>
+
+            <div class="tool-panel">
+                <h3 id="h_color">رەنگ و رووناهی</h3>
+                <div class="slider-box">
+                    <label id="lbl_bright">رەوشەناتی (Brightness)</label>
+                    <input type="range" id="brightness" min="0" max="200" value="100" oninput="renderImage()">
+                </div>
+                <div class="slider-box">
+                    <label id="lbl_contrast">جیاوازی (Contrast)</label>
+                    <input type="range" id="contrast" min="0" max="200" value="100" oninput="renderImage()">
+                </div>
+                <div class="slider-box">
+                    <label id="lbl_sat">تێربوونا رەنگان (Saturation)</label>
+                    <input type="range" id="saturate" min="0" max="200" value="100" oninput="renderImage()">
+                </div>
+            </div>
+
+            <div class="tool-panel">
+                <h3 id="h_transform">زivirandin (Transform)</h3>
+                <div class="btn-group">
+                    <button onclick="rotateImg(90)">↻ 90°</button>
+                    <button onclick="flipImg('H')">↔ Flip</button>
+                    <button onclick="flipImg('V')">↕ Flip</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="top-header">
+                <div class="status-bar" id="statusText">چ وێنە نەهاتینە بارکرن</div>
+
+                <div class="header-controls">
+                    <button onclick="cycleLanguage()" class="lang-btn">
+                        🌐 <span id="langDisplay">Kurdish</span>
+                    </button>
+                    <button onclick="resetAll()" class="reset-btn" id="btn_reset">پاکی بکەوە</button>
+                </div>
+            </header>
+
+            <div class="canvas-area" id="dropZone">
+                <div id="placeholder">
+                    <div class="icon">📂</div>
+                    <h2 id="txt_drop">وێنەی لێرە دابنێ</h2>
+                    <p>JPG, PNG, WEBP Supported</p>
+                </div>
+                <canvas id="mainCanvas"></canvas>
+            </div>
+
+            <footer class="bottom-bar">
+                <div class="export-options">
+                    <span id="txt_format">جۆرێ وێنەی:</span>
+                    <select id="exportFormat">
+                        <option value="image/png">PNG (High Quality)</option>
+                        <option value="image/jpeg">JPG (Standard)</option>
+                        <option value="image/webp">WEBP (Web Ready)</option>
+                    </select>
+                </div>
+                <button onclick="downloadResult()" class="download-btn">
+                    🚀 <span id="btn_export">داگرتن (Export)</span>
+                </button>
+            </footer>
+        </main>
+    </div>
+
+    <input type="file" id="fileInput" hidden accept="image/*">
+    <script src="script.js"></script>
+</body>
+
+</html>

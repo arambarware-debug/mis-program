@@ -1,0 +1,265 @@
+:root {
+    --bg: #050505;
+    --panel: #101010;
+    --border: #222;
+    --primary: #00e5ff;
+    /* Cyan Neon */
+    --accent: #7000ff;
+    --text: #fff;
+    --text-gray: #888;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans Arabic', 'Rudaw', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100%;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    width: 320px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px var(--primary);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.tool-panel h3 {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 5px;
+}
+
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn-magic {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ff0055, #ff4400);
+    color: white;
+}
+
+.btn-ultra {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: linear-gradient(45deg, var(--accent), var(--primary));
+    color: white;
+}
+
+.btn-magic:hover,
+.btn-ultra:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+.slider-box {
+    margin-bottom: 15px;
+}
+
+.slider-box label {
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 5px;
+    color: #ccc;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--primary);
+    height: 4px;
+    background: #333;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-group button {
+    flex: 1;
+    padding: 8px;
+    background: #222;
+    color: white;
+    border-radius: 6px;
+}
+
+.btn-group button:hover {
+    background: var(--primary);
+    color: #000;
+}
+
+
+/* Workspace */
+
+.workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.top-header {
+    height: 60px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    background: rgba(16, 16, 16, 0.8);
+}
+
+.status-bar {
+    color: var(--primary);
+    font-family: 'Rajdhani', monospace;
+}
+
+.header-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.lang-btn {
+    background: #222;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lang-btn:hover {
+    border-color: var(--primary);
+}
+
+.reset-btn {
+    background: transparent;
+    color: #ff4444;
+}
+
+
+/* Canvas Area */
+
+.canvas-area {
+    flex: 1;
+    background: #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+#mainCanvas {
+    max-width: 90%;
+    max-height: 85%;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+}
+
+#placeholder {
+    text-align: center;
+    color: #444;
+    cursor: pointer;
+}
+
+.icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+
+/* Bottom Bar */
+
+.bottom-bar {
+    height: 80px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.export-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+select {
+    padding: 8px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+.download-btn {
+    padding: 12px 40px;
+    background: var(--text);
+    color: #000;
+    border-radius: 30px;
+    font-size: 1rem;
+}
+
+.download-btn:hover {
+    background: var(--primary);
+    box-shadow: 0 0 20px var(--primary);
+}
+
+
+/* RTL Adjustments when switching to English */
+
+html[dir="ltr"] .sidebar {
+    border-left: none;
+    border-right: 1px solid var(--border);
+}
